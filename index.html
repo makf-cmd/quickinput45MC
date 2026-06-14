@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>速成輸入法中級測驗 (45題)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar for better look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 pb-20">
+
+    <!-- Sticky Result Banner -->
+    <div id="result-banner" class="hidden fixed top-0 left-0 w-full bg-blue-600 text-white text-center py-4 z-50 shadow-xl transition-all duration-300">
+        <div class="max-w-4xl mx-auto flex justify-between items-center px-6">
+            <span class="text-xl md:text-2xl font-bold">測驗完成！</span>
+            <span class="text-xl md:text-2xl font-bold">你的分數：<span id="score-text" class="text-yellow-300 text-3xl"></span> / 45</span>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-white text-blue-600 px-4 py-2 rounded-lg font-bold shadow hover:bg-gray-100 transition">回到頂部</button>
+        </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center mb-8 fade-in">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-blue-700 mb-4">速成輸入法中級能力測驗</h1>
+            <p class="text-slate-500 text-lg">本測驗包含 45 道中等難度題目。請根據提示的中文字，選出正確的速成碼。完成後將提供詳細解答與字根說明。</p>
+        </header>
+
+        <!-- Scientific SVG Chart -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mb-8 fade-in" style="animation-delay: 0.1s;">
+            <h2 class="text-xl font-bold text-slate-700 mb-6 text-center">📊 科學圖表：速成輸入法學習曲線預測 (WPM vs 練習週數)</h2>
+            <div class="w-full overflow-hidden flex justify-center">
+                <svg viewBox="0 0 700 350" class="w-full max-w-3xl h-auto text-sm font-sans" preserveAspectRatio="xMidYMid meet">
+                    <defs>
+                        <linearGradient id="chartBg" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.2" />
+                            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+                        </linearGradient>
+                        <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+                            <feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity="0.1"/>
+                        </filter>
+                    </defs>
+                    
+                    <!-- Background Grid -->
+                    <g stroke="#f1f5f9" stroke-width="1.5">
+                        <line x1="60" y1="280" x2="650" y2="280" stroke="#cbd5e1" stroke-width="2"/>
+                        <line x1="60" y1="60" x2="60" y2="280" stroke="#cbd5e1" stroke-width="2"/>
+                        <line x1="60" y1="225" x2="650" y2="225" stroke-dasharray="5,5"/>
+                        <line x1="60" y1="170" x2="650" y2="170" stroke-dasharray="5,5"/>
+                        <line x1="60" y1="115" x2="650" y2="115" stroke-dasharray="5,5"/>
+                        <line x1="60" y1="60" x2="650" y2="60" stroke-dasharray="5,5"/>
+                    </g>
+
+                    <!-- Y-axis labels -->
+                    <g fill="#64748b" text-anchor="end" font-size="12">
+                        <text x="50" y="284">0 WPM</text>
+                        <text x="50" y="229">20 WPM</text>
+                        <text x="50" y="174">40 WPM</text>
+                        <text x="50" y="119">60 WPM</text>
+                        <text x="50" y="64">80 WPM</text>
+                    </g>
+
+                    <!-- X-axis labels -->
+                    <g fill="#64748b" text-anchor="middle" font-size="13">
+                        <text x="120" y="310">第1週 (摸索期)</text>
+                        <text x="280" y="310">第2週 (字根記憶)</text>
+                        <text x="450" y="310">第3週 (肌肉記憶)</text>
+                        <text x="600" y="310">第4週 (熟練期)</text>
+                    </g>
+
+                    <!-- Area Fill -->
+                    <polygon points="120,280 120,240 280,160 450,90 600,70 600,280" fill="url(#chartBg)" />
+                    
+                    <!-- Line -->
+                    <path d="M 120 240 C 200 240, 220 160, 280 160 C 350 160, 380 90, 450 90 C 500 90, 550 70, 600 70" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" filter="url(#shadow)"/>
+
+                    <!-- Data Points -->
+                    <circle cx="120" cy="240" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+                    <circle cx="280" cy="160" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+                    <circle cx="450" cy="90" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+                    <circle cx="600" cy="70" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+
+                    <!-- Annotations -->
+                    <text x="120" y="225" fill="#1e40af" font-weight="bold" font-size="12" text-anchor="middle">15</text>
+                    <text x="280" y="145" fill="#1e40af" font-weight="bold" font-size="12" text-anchor="middle">43</text>
+                    <text x="450" y="75" fill="#1e40af" font-weight="bold" font-size="12" text-anchor="middle">69</text>
+                    <text x="600" y="55" fill="#1e40af" font-weight="bold" font-size="12" text-anchor="middle">76</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Quiz Container -->
+        <form id="quiz-form" class="space-y-6">
+            <div id="questions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- JavaScript will populate questions here -->
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center mt-12 mb-8 fade-in" style="animation-delay: 0.5s;">
+                <button type="button" onclick="submitQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-12 rounded-full shadow-lg text-xl transition-transform transform hover:scale-105">
+                    完成測驗並查看結果
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Dictionary for mapping characters to English keyboard keys
+        const keyMap = {'日':'A','月':'B','金':'C','木':'D','水':'E','火':'F','土':'G','竹':'H','戈':'I','十':'J','大':'K','中':'L','一':'M','弓':'N','人':'O','心':'P','手':'Q','口':'R','尸':'S','廿':'T','山':'U','女':'V','田':'W','卜':'Y'};
+
+        // Raw Data (45 Characters): [Character, Full Cangjie Code, Wrong 1, Wrong 2, Wrong 3]
+        const rawData = [
+            ["明", "日月", "日木 (AD)", "月日 (BA)", "目月 (BU)"],
+            ["國", "田戈口一", "田戈 (WI)", "口一 (RM)", "田口 (WR)"],
+            ["我", "竹手戈", "竹手 (HQ)", "手戈 (QI)", "戈竹 (IH)"],
+            ["你", "人弓火", "人弓 (ON)", "火人 (FO)", "人小 (OF)"],
+            ["是", "日一弓人", "日一 (AM)", "一人 (MO)", "人日 (OA)"],
+            ["時", "日土木戈", "日土 (AG)", "土戈 (GI)", "日木 (AD)"],
+            ["會", "人一卜日", "人月 (OB)", "人一 (OM)", "十日 (JA)"],
+            ["有", "大月", "一月 (MB)", "十月 (JB)", "月大 (BK)"],
+            ["這", "卜卜一口", "卜一 (YM)", "一口 (MR)", "卜卜 (YY)"],
+            ["地", "土心木", "土心 (GP)", "心木 (PD)", "十一 (JM)"],
+            ["來", "木十人", "木十 (DJ)", "十人 (JO)", "人木 (OD)"],
+            ["學", "竹木弓木", "竹弓 (HN)", "月木 (BD)", "弓木 (ND)"],
+            ["家", "十一尸人", "十尸 (JS)", "一人 (MO)", "尸人 (SO)"],
+            ["香", "竹木日", "木日 (DA)", "竹木 (HD)", "禾日 (HA)"],
+            ["港", "水廿金山", "水金 (EC)", "水廿 (ET)", "廿山 (TU)"],
+            ["中", "中", "中一 (LM)", "中中 (LL)", "口中 (RL)"],
+            ["文", "卜大", "卜乂 (Y...)", "大卜 (KY)", "一大 (MK)"],
+            ["電", "一月田山", "一田 (MW)", "雨山 (MU)", "田山 (WU)"],
+            ["的", "竹日心戈", "竹日 (HA)", "心戈 (PI)", "日戈 (AI)"],
+            ["鍵", "金弓大手", "金弓 (CN)", "金大 (CK)", "手金 (QC)"],
+            ["盤", "竹水月廿", "竹水 (HE)", "月廿 (BT)", "舟皿 (HT)"],
+            ["滑", "水月月", "水骨 (E...)", "月水 (BE)", "水中 (EL)"],
+            ["鼠", "竹卜女女", "竹卜 (HY)", "女竹 (VH)", "卜女 (YV)"],
+            ["輸", "十十人一弓", "十人 (JO)", "車弓 (JN)", "十一 (JM)"],
+            ["內", "人月", "月人 (BO)", "冂人 (BO)", "人人 (OO)"],
+            ["法", "水土戈", "水土 (EG)", "土戈 (GI)", "戈水 (IE)"],
+            ["測", "水月金弓", "水金 (EC)", "月弓 (BN)", "金弓 (CN)"],
+            ["驗", "尸火人一人", "尸火 (SF)", "一人 (MO)", "馬人 (SO)"],
+            ["題", "日人一月金", "日月 (AB)", "人金 (OC)", "是頁 (AC)"],
+            ["答", "竹人一口", "竹人 (HO)", "人口 (OR)", "答口 (HR)"],
+            ["案", "十女木", "十女 (JV)", "女木 (VD)", "安木 (JD)"],
+            ["錯", "金廿日", "金廿 (CT)", "廿日 (TA)", "昔金 (AC)"],
+            ["誤", "卜口口女大", "卜口 (YR)", "口大 (RK)", "言吳 (YK)"],
+            ["確", "一口月人土", "一口 (MR)", "月土 (BG)", "石土 (MG)"],
+            ["難", "廿人土", "廿人 (TO)", "人土 (OG)", "難土 (TG)"],
+            ["易", "日心竹", "日心 (AP)", "心竹 (PH)", "易竹 (AH)"],
+            ["高", "卜口月口", "卜月 (YB)", "口口 (RR)", "高口 (YR)"],
+            ["星", "日竹手一", "日手 (AQ)", "竹一 (HM)", "口一 (RM)"],
+            ["快", "心弓大", "心弓 (PN)", "弓大 (NK)", "快大 (PK)"],
+            ["慢", "心日田水", "心日 (PA)", "心田 (PW)", "慢水 (PE)"],
+            ["飛", "弓人", "弓飛 (N...)", "人弓 (ON)", "飛人 (NO)"],
+            ["機", "木女戈戈", "木女 (DV)", "女戈 (VI)", "機戈 (DI)"],
+            ["動", "竹土大尸", "竹大 (HK)", "竹土 (HG)", "重力 (HS)"],
+            ["畫", "中土田一", "中田 (LW)", "田一 (WM)", "畫一 (LM)"],
+            ["網", "女火月廿女", "女月 (VB)", "月女 (BV)", "網女 (VV)"]
+        ];
+
+        // Generate Quiz Data
+        const quizQuestions = rawData.map((item, index) => {
+            const char = item[0];
+            const cj = item[1];
+            const firstChar = cj.charAt(0);
+            const lastChar = cj.length > 1 ? cj.charAt(cj.length - 1) : '';
+
+            let correctOption = '';
+            if (cj.length === 1) {
+                correctOption = `${firstChar} (${keyMap[firstChar]})`;
+            } else {
+                correctOption = `${firstChar}${lastChar} (${keyMap[firstChar]}${keyMap[lastChar]})`;
+            }
+
+            // Create array of options
+            let options = [correctOption, item[2], item[3], item[4]];
+            
+            // Randomize options using Fisher-Yates
+            for (let i = options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [options[i], options[j]] = [options[j], options[i]];
+            }
+
+            const correctIndex = options.indexOf(correctOption);
+
+            let explanation = `<strong class="text-blue-700">【說明】</strong>「${char}」的完整倉頡碼為「${cj}」。`;
+            if (cj.length === 1) {
+                explanation += `由於只有一碼，故速成碼即為本身「${correctOption}」。`;
+            } else {
+                explanation += `速成輸入法取頭尾兩碼，即「${correctOption}」。`;
+            }
+
+            return {
+                id: index,
+                char: char,
+                options: options,
+                ans: correctIndex,
+                exp: explanation,
+                correctStr: correctOption
+            };
+        });
+
+        // Render Questions
+        document.addEventListener("DOMContentLoaded", () => {
+            const container = document.getElementById("questions-grid");
+            let htmlContent = "";
+
+            quizQuestions.forEach((q, i) => {
+                let optionsHtml = "";
+                q.options.forEach((opt, optIndex) => {
+                    optionsHtml += `
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-transparent hover:bg-blue-50 cursor-pointer transition-colors radio-label-${i}">
+                            <input type="radio" name="q${i}" value="${optIndex}" class="w-5 h-5 text-blue-600 focus:ring-blue-500 border-gray-300">
+                            <span class="text-slate-700 font-medium">${opt}</span>
+                        </label>
+                    `;
+                });
+
+                htmlContent += `
+                    <div id="card-${i}" class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 fade-in" style="animation-delay: ${(i % 10) * 0.05}s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-sm font-bold text-slate-400">第 ${i + 1} 題</span>
+                            <div class="text-3xl font-black text-slate-800 bg-slate-100 w-14 h-14 flex items-center justify-center rounded-lg shadow-inner">
+                                ${q.char}
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-700 mb-3">請選出正確的速成碼：</h3>
+                        <div class="space-y-1">
+                            ${optionsHtml}
+                        </div>
+                        <div id="exp-${i}" class="hidden mt-4 p-4 rounded-lg text-sm border">
+                            <!-- Explanation injected here after submit -->
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = htmlContent;
+        });
+
+        // Submit Logic
+        function submitQuiz() {
+            let score = 0;
+            let answeredCount = 0;
+
+            quizQuestions.forEach((q, i) => {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const card = document.getElementById(`card-${i}`);
+                const expBox = document.getElementById(`exp-${i}`);
+                const labels = document.querySelectorAll(`.radio-label-${i}`);
+
+                if (selected) {
+                    answeredCount++;
+                    const selectedValue = parseInt(selected.value);
+                    
+                    // Reset labels bg
+                    labels.forEach(l => l.classList.remove('bg-red-50', 'bg-green-50', 'border-red-200', 'border-green-200'));
+
+                    if (selectedValue === q.ans) {
+                        score++;
+                        card.classList.add('border-green-400', 'ring-2', 'ring-green-100');
+                        card.classList.remove('border-slate-200', 'border-red-400', 'ring-red-100');
+                        expBox.className = "mt-4 p-4 rounded-lg text-sm border bg-green-50 border-green-200 text-green-800 fade-in";
+                        expBox.innerHTML = `<p class="font-bold mb-1 text-green-700">✅ 答對了！</p> <p>${q.exp}</p>`;
+                    } else {
+                        card.classList.add('border-red-400', 'ring-2', 'ring-red-100');
+                        card.classList.remove('border-slate-200', 'border-green-400', 'ring-green-100');
+                        expBox.className = "mt-4 p-4 rounded-lg text-sm border bg-red-50 border-red-200 text-red-800 fade-in";
+                        expBox.innerHTML = `<p class="font-bold mb-1 text-red-700">❌ 答錯了。正確答案是：${q.correctStr}</p> <p>${q.exp}</p>`;
+                        
+                        // Highlight the wrongly selected item
+                        labels[selectedValue].classList.add('bg-red-50', 'border', 'border-red-200');
+                    }
+                    
+                    // Always highlight correct answer
+                    labels[q.ans].classList.add('bg-green-50', 'border', 'border-green-200');
+                    
+                } else {
+                    // Unanswered
+                    card.classList.add('border-yellow-400');
+                    expBox.className = "mt-4 p-4 rounded-lg text-sm border bg-yellow-50 border-yellow-200 text-yellow-800 fade-in";
+                    expBox.innerHTML = `<p class="font-bold mb-1 text-yellow-700">⚠️ 未作答。正確答案是：${q.correctStr}</p> <p>${q.exp}</p>`;
+                }
+                
+                expBox.classList.remove('hidden');
+                
+                // Disable inputs
+                document.querySelectorAll(`input[name="q${i}"]`).forEach(input => {
+                    input.disabled = true;
+                });
+            });
+
+            // Show Top Banner
+            const banner = document.getElementById('result-banner');
+            document.getElementById('score-text').innerText = score;
+            banner.classList.remove('hidden');
+
+            // Provide custom message based on score
+            setTimeout(() => {
+                let msg = "";
+                if(score === 45) msg = "太神了！你是速成輸入法大師！";
+                else if (score >= 35) msg = "非常優秀！你的速成基礎非常扎實。";
+                else if (score >= 25) msg = "表現不錯，但還有進步空間，請多加複習不熟悉的字根。";
+                else msg = "別灰心，多看下方的詳細解說，繼續練習一定會進步！";
+                
+                if(answeredCount < 45) {
+                    msg = `你漏答了 ${45 - answeredCount} 題。\n` + msg;
+                }
+                alert("批改完成！\n\n得分：" + score + " / 45\n\n" + msg);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
